@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكروماتوجرافيا وقيم Rf - Amer Karim</title>
+<style>
+:root{--bg:#0a1220;--card:#131e30;--line:#233247;--ink:#e9eff8;--dim:#94a5be;--acc:#a3e635;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+header{padding:28px 18px 8px;text-align:center}
+h1{margin:0 0 6px;font-size:1.45rem}
+.sub{color:var(--dim);font-size:.92rem;margin:0}
+main{max-width:920px;margin:0 auto;padding:14px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--acc)}
+label{display:block;font-size:.9rem;color:var(--dim);margin:10px 0 4px}
+input[type=number]{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0d1726;color:var(--ink);font-size:1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1 1 170px}
+button{background:var(--acc);color:#132000;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.08)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:.85rem}
+td.v{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em;margin-top:8px}
+.ok{color:var(--good);font-weight:700}
+.miss{color:var(--bad);font-weight:700}
+footer{text-align:center;color:var(--dim);font-size:.82rem;padding:8px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>الكروماتوجرافيا وقيم Rf</h1>
+  <p class="sub">قياس معامل الاستبقاء، التعرف على مادة مجهولة، ومسافة البقعة المتوقعة</p>
+</header>
+<main>
+  <div class="card">
+    <h2>قياس معامل الاستبقاء Rf</h2>
+    <div class="row">
+      <div><label for="spot">مسافة تحرك البقعة (سم)</label><input type="number" id="spot" value="4.5" step="0.1" min="0"></div>
+      <div><label for="front">مسافة مذيب التصعيد (سم)</label><input type="number" id="front" value="9" step="0.1" min="0.1"></div>
+    </div>
+    <button id="go">احسب</button>
+    <div class="err" id="err"></div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>قيمة Rf</td><td class="v"><span class="ltr" id="o-rf">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>التعرف على مادة مجهولة</h2>
+    <table>
+      <tr><th>المادة المعروفة</th><th>قيمة Rf</th></tr>
+      <tr><td>مادة أ</td><td class="v"><span class="ltr">0.22</span></td></tr>
+      <tr><td>مادة ب</td><td class="v"><span class="ltr">0.48</span></td></tr>
+      <tr><td>مادة ج</td><td class="v"><span class="ltr">0.71</span></td></tr>
+      <tr><td>مادة د</td><td class="v"><span class="ltr">0.35</span></td></tr>
+    </table>
+    <div class="row">
+      <div><label for="measured">قيمة Rf المقاسة للمجهول</label><input type="number" id="measured" value="0.5" step="0.01" min="0" max="1"></div>
+      <div><label for="tol">السماحية المسموحة</label><input type="number" id="tol" value="0.05" step="0.01" min="0.01"></div>
+    </div>
+    <p id="id-note" style="margin:10px 0 0">-</p>
+  </div>
+
+  <div class="card">
+    <h2>مسافة البقعة المتوقعة</h2>
+    <div class="row">
+      <div><label for="known">قيمة Rf لمادة معروفة</label><input type="number" id="known" value="0.65" step="0.01" min="0" max="1"></div>
+      <div><label for="front2">مسافة مذيب التصعيد (سم)</label><input type="number" id="front2" value="8" step="0.1" min="0.1"></div>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>المسافة المتوقعة</td><td class="v"><span class="ltr" id="d-out">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>هل البقعتان منفصلتان؟</h2>
+    <div class="row">
+      <div><label for="ra">قيمة Rf للبقعة الأولى</label><input type="number" id="ra" value="0.5" step="0.01" min="0" max="1"></div>
+      <div><label for="rb">قيمة Rf للبقعة التانية</label><input type="number" id="rb" value="0.53" step="0.01" min="0" max="1"></div>
+    </div>
+    <p id="sep-note" style="margin:10px 0 0">-</p>
+  </div>
+</main>
+<footer>Amer Karim - أداة تعليمية للكيمياء.</footer>
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n, d) { return Number(n).toFixed(d === undefined ? 2 : d); }
+
+  var STANDARDS = [
+    { name: 'مادة أ', rf: 0.22 },
+    { name: 'مادة ب', rf: 0.48 },
+    { name: 'مادة ج', rf: 0.71 },
+    { name: 'مادة د', rf: 0.35 }
+  ];
+
+  function run() {
+    $('err').textContent = '';
+    try {
+      var r = Chromatography.rf({ distanceMovedCm: Number($('spot').value), solventFrontCm: Number($('front').value) });
+      $('o-rf').textContent = fmt(r.rf, 3);
+    } catch (e) {
+      $('o-rf').textContent = '-';
+      $('err').textContent = e.message;
+    }
+
+    try {
+      var id = Chromatography.identify({
+        measuredRf: Number($('measured').value),
+        standards: STANDARDS,
+        tolerance: Number($('tol').value)
+      });
+      $('id-note').textContent = id.note;
+      $('id-note').className = id.matched ? 'ok' : 'miss';
+    } catch (e2) {
+      $('id-note').textContent = '-';
+      $('id-note').className = '';
+      $('err').textContent = e2.message;
+    }
+
+    try {
+      var d = Chromatography.distanceFrom({ rf: Number($('known').value), solventFrontCm: Number($('front2').value) });
+      $('d-out').textContent = fmt(d.distanceMovedCm, 2) + ' سم';
+    } catch (e3) {
+      $('d-out').textContent = '-';
+      $('err').textContent = e3.message;
+    }
+
+    try {
+      var s = Chromatography.separation({ rfA: Number($('ra').value), rfB: Number($('rb').value) });
+      $('sep-note').textContent = s.separated
+        ? 'البقعتان منفصلتان: الفرق ' + fmt(s.difference, 3) + ' وهو أكبر من أو يساوي ' + fmt(s.minimumDifference, 2)
+        : 'البقعتان غير منفصلتين: الفرق ' + fmt(s.difference, 3) + ' وهو أقل من ' + fmt(s.minimumDifference, 2);
+      $('sep-note').className = s.separated ? 'ok' : 'miss';
+    } catch (e4) {
+      $('sep-note').textContent = '-';
+      $('sep-note').className = '';
+      $('err').textContent = e4.message;
+    }
+  }
+
+  $('go').addEventListener('click', run);
+  var inputs = document.querySelectorAll('input[type=number]');
+  for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener('change', run);
+  run();
+})();
+</script>
+</body>
+</html>

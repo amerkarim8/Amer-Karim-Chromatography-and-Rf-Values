@@ -1,0 +1,19 @@
+{
+  "name": "amer-karim-chromatography-and-rf-values",
+  "version": "1.0.0",
+  "description": "The retention factor of a chromatography spot, identifying an unknown against known substances and telling whether two spots separate - an Arabic chemistry study tool",
+  "main": "lib.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chemistry",
+    "chromatography",
+    "rf",
+    "analysis",
+    "arabic",
+    "thanawiya"
+  ],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
